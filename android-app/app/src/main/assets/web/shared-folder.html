@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Folder dibagikan — Dulpansr Drive</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="Dulpansr Drive">
+        <span class="brand-icon">☁</span>
+        <span><strong>Dulpansr Drive</strong><small>Folder dibagikan</small></span>
+      </a>
+    </div>
+  </header>
+  <main class="shell shared-folder-main">
+    <section class="shared-folder-card">
+      <div class="eyebrow">TAUTAN PUBLIK</div>
+      <h1 id="shared-folder-title">Memuat folder…</h1>
+      <p id="shared-folder-expiry" class="shared-folder-expiry">Folder dibagikan hanya untuk dilihat.</p>
+      <nav id="shared-folder-breadcrumbs" class="shared-folder-breadcrumbs" aria-label="Lokasi folder"></nav>
+      <div id="shared-folder-list" class="shared-folder-list" aria-live="polite"></div>
+      <p id="shared-folder-error" class="notice error hidden" role="alert"></p>
+    </section>
+  </main>
+  <script src="/shared-folder.js" defer></script>
+</body>
+</html>

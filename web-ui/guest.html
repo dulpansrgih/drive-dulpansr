@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Akses Tamu — Dulpansr Drive</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="Dulpansr Drive">
+        <span class="brand-icon guest-brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7.5 18h10a4.5 4.5 0 0 0 .56-8.96A6.5 6.5 0 0 0 5.2 10.1 4 4 0 0 0 7.5 18Z"></path>
+          </svg>
+        </span>
+        <span><strong>Dulpansr Drive</strong><small>Akses Tamu</small></span>
+      </a>
+      <span class="guest-header-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3 19 6v5c0 4.5-2.8 7.7-7 10-4.2-2.3-7-5.5-7-10V6l7-3Z"></path>
+          <path d="m9 12 2 2 4-4"></path>
+        </svg>
+        Akses baca saja
+      </span>
+    </div>
+  </header>
+  <main class="shell guest-shell">
+    <section class="shared-folder-card guest-card">
+      <div class="guest-intro">
+        <span class="guest-intro-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3 19 6v5c0 4.5-2.8 7.7-7 10-4.2-2.3-7-5.5-7-10V6l7-3Z"></path>
+            <path d="M9 12h6M12 9v6"></path>
+          </svg>
+        </span>
+        <div class="guest-intro-copy">
+          <div class="eyebrow">AKSES TAMU</div>
+          <h1 id="guest-title">Berbagi dengan aman</h1>
+          <p id="guest-description" class="shared-folder-expiry">Masukkan PIN yang diberikan pemilik Dulpansr Drive.</p>
+        </div>
+      </div>
+
+      <form id="guest-login-form" class="guest-login-form hidden">
+        <label class="share-link-field" for="guest-pin">
+          <span class="guest-pin-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="10" width="16" height="11" rx="2.5"></rect>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+            </svg>
+            PIN tamu
+          </span>
+          <input id="guest-pin" type="password" inputmode="numeric" pattern="[0-9]{6}|[0-9]{10}"
+            minlength="6" maxlength="10" placeholder="PIN baru: 6 angka"
+            autocomplete="one-time-code" aria-describedby="guest-pin-hint" required>
+        </label>
+        <p id="guest-pin-hint" class="guest-pin-hint">PIN baru terdiri dari 6 angka. PIN lama 10 angka tetap dapat digunakan.</p>
+        <p id="guest-login-error" class="notice error hidden" role="alert"></p>
+        <div class="guest-form-actions">
+          <button id="guest-login-button" class="button button-primary guest-login-button" type="submit">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 17l5-5-5-5"></path>
+              <path d="M15 12H3"></path>
+              <path d="M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"></path>
+            </svg>
+            <span>Masuk</span>
+          </button>
+          <a id="guest-drive-link" class="button button-quiet guest-drive-button" href="/" title="Kembali ke Drive">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m12 19-7-7 7-7"></path>
+              <path d="M5 12h14"></path>
+            </svg>
+            <span>Drive</span>
+          </a>
+        </div>
+        <p id="guest-drive-status" class="guest-drive-status hidden" role="status"></p>
+      </form>
+
+      <section id="guest-view" class="hidden">
+        <div class="guest-view-header">
+          <div class="guest-profile">
+            <span class="guest-profile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="3.5"></circle>
+                <path d="M5 20a7 7 0 0 1 14 0"></path>
+              </svg>
+            </span>
+            <span class="guest-profile-copy">
+              <strong id="guest-welcome"></strong>
+              <small>Akses hanya untuk melihat dan mengunduh</small>
+            </span>
+          </div>
+          <button id="guest-logout" class="button button-quiet guest-logout-button" type="button">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 17l5-5-5-5"></path>
+              <path d="M15 12H3"></path>
+              <path d="M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"></path>
+            </svg>
+            Keluar
+          </button>
+        </div>
+        <div class="guest-content-heading">
+          <span class="guest-content-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            </svg>
+          </span>
+          <span>
+            <h2 id="guest-content-title" class="guest-content-title">File yang dibagikan</h2>
+            <span class="guest-content-description">Pilih folder untuk menjelajah atau file untuk mengunduh.</span>
+          </span>
+        </div>
+        <nav id="guest-breadcrumbs" class="shared-folder-breadcrumbs hidden" aria-label="Lokasi folder"></nav>
+        <div id="guest-file-list" class="shared-folder-list" aria-live="polite"></div>
+        <p id="guest-view-error" class="notice error hidden" role="alert"></p>
+      </section>
+    </section>
+  </main>
+  <script src="/guest.js" defer></script>
+</body>
+</html>

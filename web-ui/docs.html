@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Panduan penggunaan Dulpansr Drive Server untuk penyimpanan cloud pribadi di Android.">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <title>Panduan | Dulpansr Drive</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="Kembali ke Dulpansr Drive">
+        <span class="brand-icon">☁</span>
+        <span><strong>Dulpansr Drive</strong><small>Panduan penggunaan</small></span>
+      </a>
+    </div>
+  </header>
+
+  <main class="shell docs-main">
+    <section class="docs-hero">
+      <div class="eyebrow">DOKUMENTASI</div>
+      <h1>Panduan Dulpansr Drive</h1>
+      <p>Gunakan perangkat Android sebagai penyimpanan pribadi, lalu kelola file melalui browser atau aplikasi yang mendukung WebDAV.</p>
+      <div class="docs-actions">
+        <a class="button button-primary" href="/">Buka Drive</a>
+        <a class="button button-secondary" href="https://github.com/dulpansrgih/drive-dulpansr/releases/latest">Unduh APK terbaru</a>
+      </div>
+    </section>
+
+    <div class="docs-content">
+      <section class="docs-section" id="persiapan">
+        <h2>1. Persiapan Android</h2>
+        <ol>
+          <li>Pasang APK di Android 8.0 (API 26) atau lebih baru.</li>
+          <li>Pilih penyimpanan yang akan digunakan dan berikan izin akses yang diminta. All Files Access dapat digunakan bila tersedia; pemilih folder Android (SAF) menjadi pilihan lainnya.</li>
+          <li>Izinkan notifikasi agar status server terlihat. Jika server sering berhenti di latar belakang, periksa pengaturan optimasi baterai perangkat.</li>
+          <li>Di Pengaturan aplikasi, lengkapi koneksi Vault, simpan konfigurasi, lalu sinkronkan environment. Jangan bagikan consumer key, password, PIN, atau token tunnel.</li>
+          <li>Mulai server dari aplikasi Android dan tunggu sampai status server aktif.</li>
+        </ol>
+      </section>
+
+      <section class="docs-section" id="akses-web">
+        <h2>2. Akses melalui web</h2>
+        <p>Di perangkat yang menjalankan server, buka alamat lokal berikut:</p>
+        <code class="docs-code">http://127.0.0.1:8080</code>
+        <p>Untuk akses melalui domain, buka <a href="https://drive.dulpansr.co/">drive.dulpansr.co</a>. Akses domain memerlukan Cloudflare Tunnel dan DNS yang sudah dikonfigurasi ke server.</p>
+        <p>Form masuk berada di halaman utama; setelah masuk, Web UI terbuka di <code>/active</code>. Sesi tetap berlaku saat halaman dimuat ulang dan berakhir maksimal setelah 6 jam. Panduan <code>/docs</code> dan changelog <code>/changelog</code> dapat diakses tanpa login.</p>
+        <p>Masuk menggunakan Password dan PIN yang dikonfigurasi di Vault. Ketuk file untuk membuka pratinjau layar penuh. Pratinjau gambar dapat diputar, menampilkan ukuran dan waktu perubahan, serta menyediakan menu Pindahkan, Salin, Unduh file, dan Unduh ZIP. Pilih <strong>Lihat di tab baru</strong> untuk membuka file tanpa panel pratinjau. Menu titik tiga pada item juga menyediakan aksi file dan folder. Pilihan massal dapat menyalin atau memindahkan item ke folder lain, serta mengunduh file atau ZIP. Tarik file dari komputer ke halaman file untuk mengunggah; pada Chrome atau Edge di Windows, tarik kartu file ke folder di komputer untuk mengunduh. Tombol Unggah dan Unduh tetap tersedia sebagai alternatif.</p>
+        <p>Pilih <strong>Share</strong> pada file atau folder untuk membuat tautan publik unik yang aktif maksimal satu jam. Penerima dapat melihat file atau menjelajahi folder tanpa login; siapa pun yang memiliki tautan dapat mengakses isinya selama tautan masih aktif.</p>
+        <p>Untuk membuat akses tamu, buka <strong>Menu penyimpanan</strong> di kanan atas lalu pilih <strong>Tamu</strong>. Masukkan nama dan buat PIN; PIN baru berisi 6 angka dan hanya ditampilkan sekali, jadi salin untuk diberikan kepada tamu. Setelah itu, buka menu titik tiga pada file atau folder, pilih <strong>Akses tamu</strong>, centang nama tamu, lalu simpan. Tamu membuka alamat server yang sama dengan akhiran <code>/share</code> (lokal atau tunnel) dan memasukkan PIN untuk melihat serta mengunduh item yang dibagikan. PIN lama 10 angka tetap dapat dipakai. Jika PIN hilang, cabut tamu lalu buat tamu baru dan bagikan ulang item yang diperlukan. PIN disimpan sebagai hash di penyimpanan privat perangkat. Tautan publik unik tetap tidak memerlukan PIN.</p>
+        <p>Di browser yang mendukung PWA, pilih <strong>Pasang aplikasi</strong> pada bilah atas atau gunakan menu browser. Pemasangan memerlukan koneksi HTTPS; akses <code>localhost</code> juga didukung.</p>
+      </section>
+
+      <section class="docs-section" id="transfer-lokal">
+        <h2>3. Kirim file melalui QR/LAN</h2>
+        <ol>
+          <li>Mulai server, lalu buka menu <strong>Apps → Kirim File via QR</strong> di aplikasi Android.</li>
+          <li>Pilih file untuk dikirim atau folder tujuan untuk menerima file, lalu buat QR.</li>
+          <li>Pindai QR dari perangkat lain yang terhubung ke Wi-Fi yang sama. Transfer berjalan langsung ke server Android, tanpa melalui Cloudflare Tunnel.</li>
+        </ol>
+        <div class="docs-callout">Tautan QR berlaku selama satu jam dan hanya berfungsi dari jaringan lokal. Koneksi HTTP lokal tidak dienkripsi; gunakan Wi-Fi pribadi yang Anda percaya dan jangan bagikan QR kepada orang lain.</div>
+      </section>
+
+      <section class="docs-section" id="webdav">
+        <h2>4. Akses WebDAV</h2>
+        <p>Gunakan URL WebDAV berikut pada aplikasi klien yang mendukung WebDAV:</p>
+        <code class="docs-code">https://drive.dulpansr.co/dav/</code>
+        <p>Untuk koneksi lokal pada perangkat yang sama, gunakan:</p>
+        <code class="docs-code">http://127.0.0.1:8080/dav/</code>
+        <p>Jika klien meminta autentikasi Basic, username boleh diisi nama apa pun dan password memakai format berikut:</p>
+        <code class="docs-code">PASSWORD#PIN</code>
+        <div class="docs-callout">Jangan masukkan kredensial ke URL, kirimkan lewat pesan, atau gunakan HTTP lokal melalui jaringan publik. Untuk akses jarak jauh, gunakan HTTPS.</div>
+      </section>
+
+      <section class="docs-section" id="upload">
+        <h2>5. Unggah, unduh, dan penyimpanan</h2>
+        <ul>
+          <li>Unggah file melalui tombol Unggah File atau dengan menyeret file ke area daftar.</li>
+          <li>Unggahan dikirim dalam potongan 8 MiB. Aplikasi tidak memasang timer batas waktu upload, tetapi jaringan atau proxy tetap dapat memutus transfer.</li>
+          <li>Ukuran dan kecepatan sebenarnya tetap dibatasi ruang penyimpanan, koneksi, perangkat Android, media penyimpanan, serta aturan proxy atau tunnel.</li>
+          <li>Penyimpanan SAF dapat memerlukan ruang cache sementara tambahan ketika mengunggah. Android juga dapat menghapus cache saat ruang perangkat menipis.</li>
+          <li>Hapus file bersifat permanen. Periksa nama dan pilihan item sebelum mengonfirmasi.</li>
+        </ul>
+      </section>
+
+      <section class="docs-section" id="pemecahan-masalah">
+        <h2>6. Pemecahan masalah</h2>
+        <ul>
+          <li><strong>Server tidak dapat dibuka:</strong> pastikan service aktif, izin penyimpanan masih berlaku, dan perangkat tidak menghentikan aplikasi di latar belakang. Setelah Web UI pernah dibuka, halaman khusus koneksi tersedia saat server tidak merespons.</li>
+          <li><strong>Domain tidak dapat diakses:</strong> periksa DNS, status Tunnel, token tunnel di Vault, dan koneksi internet perangkat. Halaman tunnel khusus dapat ditampilkan oleh browser yang sudah menyimpan offline fallback; untuk kunjungan pertama, Cloudflare masih dapat menampilkan halaman error-nya sendiri.</li>
+          <li><strong>Unggahan terhenti:</strong> periksa ruang kosong pada tujuan penyimpanan dan cache aplikasi, lalu ulangi unggahan melalui koneksi yang stabil.</li>
+          <li><strong>Perlu memeriksa aktivitas:</strong> buka menu titik tiga pada header lalu pilih Aktivitas untuk melihat log server terbaru. Log dapat berisi alamat sumber atau nama file; jangan membagikannya sembarangan.</li>
+        </ul>
+      </section>
+    </div>
+
+    <footer>
+      <div>File tetap berada di perangkat Android yang menjalankan server.</div>
+      <a class="footer-docs-link" href="https://github.com/dulpansrgih/drive-dulpansr">README dan dokumentasi GitHub</a>
+    </footer>
+  </main>
+</body>
+</html>

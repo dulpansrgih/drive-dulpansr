@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15324b">
+  <meta name="referrer" content="no-referrer">
+  <title>Transfer File | Dulpansr Drive</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/lan-transfer.css">
+  <script defer src="/lan-peer.js"></script>
+</head>
+<body class="lan-page">
+  <main class="lan-shell">
+    <header class="lan-header">
+      <a class="lan-brand" href="/active/">
+        <img src="/favicon.png" alt="">
+        <span><strong>Dulpansr Drive</strong><small>Transfer file lokal</small></span>
+      </a>
+    </header>
+
+    <section class="lan-card">
+      <div class="eyebrow">TRANSFER WI-FI LOKAL</div>
+      <h1>Transfer File</h1>
+      <p id="peer-status" class="lan-notice" role="status">Memeriksa tautan…</p>
+      <section id="peer-content" class="hidden">
+        <p id="peer-description" class="lan-intro"></p>
+        <p id="peer-expiry" class="lan-expiry"></p>
+        <div id="peer-items" class="lan-file-list"></div>
+        <section id="receive-controls" class="hidden">
+          <label class="lan-button lan-button-primary lan-file-picker">
+            Pilih file untuk dikirim
+            <input id="peer-file-input" type="file" multiple>
+          </label>
+          <p class="lan-small-note">File disimpan di folder tujuan yang dipilih pada perangkat server. File dengan nama yang sama tidak akan ditimpa.</p>
+          <div id="upload-results" class="lan-upload-results" aria-live="polite"></div>
+        </section>
+      </section>
+      <a class="lan-back-link lan-peer-back" href="/active/">Buka Dulpansr Drive</a>
+    </section>
+  </main>
+</body>
+</html>

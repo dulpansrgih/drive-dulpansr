@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15324b">
+  <meta name="referrer" content="no-referrer">
+  <title>Kirim File via QR | Dulpansr Drive</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/lan-transfer.css">
+  <script defer src="/lan-transfer.js"></script>
+</head>
+<body class="lan-page">
+  <main class="lan-shell">
+    <header class="lan-header">
+      <a class="lan-brand" href="/active/">
+        <img src="/favicon.png" alt="">
+        <span><strong>Dulpansr Drive</strong><small>Transfer file lokal</small></span>
+      </a>
+      <a class="lan-back-link" href="/active/">Buka Drive</a>
+    </header>
+
+    <section class="lan-card">
+      <div class="eyebrow">KIRIM LANGSUNG MELALUI WI-FI</div>
+      <h1>Kirim File via QR</h1>
+      <p class="lan-intro">Pindai QR dari perangkat lain di jaringan Wi-Fi yang sama. Transfer berjalan langsung ke perangkat ini, tanpa melalui Tunnel.</p>
+      <p class="lan-security-note">Koneksi lokal memakai HTTP tanpa enkripsi. Gunakan jaringan Wi-Fi pribadi yang Anda percaya, bukan Wi-Fi publik.</p>
+      <p id="host-status" class="lan-notice" role="status">Memeriksa sesi…</p>
+
+      <section id="login-required" class="lan-login hidden">
+        <p>Masuk ke Web UI pada perangkat server terlebih dahulu untuk membuat sesi transfer.</p>
+        <a class="lan-button lan-button-primary" href="/">Buka halaman masuk</a>
+      </section>
+
+      <div id="transfer-controls" class="hidden">
+        <div class="lan-tabs" role="group" aria-label="Arah transfer">
+          <button id="mode-send" class="lan-tab active" type="button" aria-pressed="true">Kirim dari Drive</button>
+          <button id="mode-receive" class="lan-tab" type="button" aria-pressed="false">Terima ke Drive</button>
+        </div>
+        <p id="mode-help" class="lan-mode-help">Pilih satu atau beberapa file di penyimpanan Android.</p>
+
+        <div class="lan-browser">
+          <div class="lan-browser-heading">
+            <button id="folder-up" class="lan-icon-button" type="button" aria-label="Naik satu folder" title="Naik satu folder">↑</button>
+            <span id="folder-path">Penyimpanan</span>
+          </div>
+          <div id="folder-list" class="lan-file-list" aria-live="polite"></div>
+        </div>
+        <p id="selection-summary" class="lan-selection">Belum ada file dipilih.</p>
+        <p id="host-error" class="lan-error hidden" role="alert"></p>
+        <button id="create-session" class="lan-button lan-button-primary" type="button" disabled>Buat QR</button>
+      </div>
+
+      <section id="session-panel" class="lan-session hidden" aria-live="polite">
+        <h2>Siap dipindai</h2>
+        <p id="session-description"></p>
+        <img id="session-qr" class="lan-qr" alt="QR untuk perangkat lain">
+        <label class="lan-link-label" for="session-url">Tautan lokal</label>
+        <div class="lan-link-row">
+          <input id="session-url" type="text" readonly>
+          <button id="copy-session-url" class="lan-button lan-button-secondary" type="button">Salin</button>
+        </div>
+        <p id="session-expiry" class="lan-expiry"></p>
+        <p class="lan-security-note">QR ini adalah tautan akses sementara. Bagikan hanya kepada perangkat tepercaya.</p>
+        <button id="revoke-session" class="lan-button lan-button-danger" type="button">Batalkan QR</button>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

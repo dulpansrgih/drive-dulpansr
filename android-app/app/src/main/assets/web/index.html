@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Dulpansr Drive — penyimpanan pribadi dan transfer file lokal.">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <title>Dulpansr Drive</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="Dulpansr Drive">
+        <span class="brand-icon">☁</span>
+        <span><strong>Dulpansr Drive</strong><small>Personal Cloud Storage</small></span>
+      </a>
+      <div id="account-actions" class="topbar-actions hidden">
+        <div id="header-search-panel" class="header-search-panel hidden">
+          <input id="search-input" class="search-input" type="search" placeholder="Cari file atau folder…" aria-label="Cari file atau folder">
+        </div>
+        <button id="search-toggle" class="icon-button" type="button" title="Cari file" aria-label="Cari file" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-4-4"></path>
+          </svg>
+        </button>
+        <div id="account-menu" class="account-menu">
+          <button id="account-menu-trigger" class="icon-button account-menu-trigger" type="button" title="Menu" aria-label="Menu penyimpanan" aria-expanded="false" aria-controls="account-menu-popup">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="5" cy="12" r="1.8"></circle>
+              <circle cx="12" cy="12" r="1.8"></circle>
+              <circle cx="19" cy="12" r="1.8"></circle>
+            </svg>
+          </button>
+          <div id="account-menu-popup" class="account-menu-popup hidden">
+            <button id="selection-mode-toggle" class="account-menu-item" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+                <path d="m8 12 2.5 2.5L16 9"></path>
+              </svg>
+              <span id="selection-mode-label">Pilih</span>
+            </button>
+            <button id="new-folder" class="account-menu-item" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <path d="M12 11v6M9 14h6"></path>
+              </svg>
+              <span>Folder Baru</span>
+            </button>
+            <label id="upload-label" class="account-menu-item account-menu-upload upload-button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 16V4m0 0-5 5m5-5 5 5M4 20h16"></path>
+              </svg>
+              <span>Unggah file</span>
+              <input id="file-input" type="file" multiple>
+            </label>
+            <button id="view-settings-toggle" class="account-menu-item menu-section-break" type="button" aria-expanded="false" aria-controls="view-settings-popup">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="8" height="8" rx="1.5"></rect>
+                <rect x="13" y="3" width="8" height="8" rx="1.5"></rect>
+                <rect x="3" y="13" width="8" height="8" rx="1.5"></rect>
+                <rect x="13" y="13" width="8" height="8" rx="1.5"></rect>
+              </svg>
+              <span>Tampilan</span>
+            </button>
+            <div id="view-settings-popup" class="account-menu-submenu hidden" role="group" aria-label="Mode tampilan">
+              <button id="view-grid" class="account-menu-subitem active" type="button" title="Tampilan Grid">Grid</button>
+              <button id="view-list" class="account-menu-subitem" type="button" title="Tampilan Daftar">List</button>
+            </div>
+            <button id="storage-toggle" class="account-menu-item account-storage-toggle" type="button" aria-expanded="false" aria-controls="storage-details">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+                <path d="M7 8h.01M7 12h.01M7 16h.01M11 8h6M11 12h6M11 16h6"></path>
+              </svg>
+              <span>Penyimpanan</span>
+            </button>
+            <section id="storage-details" class="account-storage hidden" aria-label="Penyimpanan">
+              <strong>Penyimpanan</strong>
+              <div id="storage-info" class="storage-info">Memuat kapasitas…</div>
+              <div id="storage-bar-wrap" class="storage-bar-wrap hidden">
+                <div id="storage-bar-fill" class="storage-bar-fill"></div>
+              </div>
+              <div id="storage-breakdown" class="storage-breakdown hidden"></div>
+            </section>
+            <div class="account-menu-separator" role="separator"></div>
+            <button id="manage-guests" class="account-menu-item" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="8" r="3"></circle>
+                <path d="M3 20v-1a6 6 0 0 1 12 0v1"></path>
+                <path d="M16 11a3 3 0 1 0 0-6"></path>
+                <path d="M18 14a5 5 0 0 1 3 5v1"></path>
+              </svg>
+              <span>Tamu</span>
+            </button>
+            <button id="activity-logs" class="account-menu-item" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12h4l3-8 4 16 3-8h4"></path>
+              </svg>
+              <span>Aktivitas</span>
+            </button>
+            <a id="open-changelog" class="account-menu-item account-menu-link" href="/changelog">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 8v4l3 2"></path>
+                <circle cx="12" cy="12" r="9"></circle>
+              </svg>
+              <span>Changelog</span>
+            </a>
+            <div class="account-menu-footer">
+              <button id="pwa-install-button" class="account-menu-item account-menu-install hidden" type="button" title="Pasang aplikasi" aria-label="Pasang Dulpansr Drive">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0 5-5m-5 5-5-5"></path>
+                  <path d="M5 17v3h14v-3"></path>
+                </svg>
+                <span>Pasang</span>
+              </button>
+              <button id="logout" class="account-menu-item account-menu-logout" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 17l5-5-5-5M15 12H3"></path>
+                  <path d="M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"></path>
+                </svg>
+                <span>Keluar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="session-loading" class="login-card">
+      <div class="eyebrow">PERSONAL CLOUD</div>
+      <h1>Memulihkan sesi</h1>
+      <p class="muted">Memeriksa sesi cloud pribadi…</p>
+    </section>
+
+    <section id="connection-view" class="connection-card hidden" aria-live="polite">
+      <div class="connection-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 31h20a8 8 0 0 0 1-15.94A12 12 0 0 0 12.2 18.5 6.5 6.5 0 0 0 14 31Z"></path>
+          <path d="m19 22 10 10M29 22 19 32"></path>
+        </svg>
+      </div>
+      <div class="eyebrow">KONEKSI TERPUTUS</div>
+      <h1 id="connection-title">Dulpansr Drive belum tersedia</h1>
+      <p id="connection-message" class="connection-message">
+        Periksa poin berikut:
+      </p>
+      <div class="connection-hints">
+        <span>Server perangkat aktif.</span>
+        <span>Internet dan Cloudflare Tunnel aktif.</span>
+      </div>
+      <button id="retry-connection" class="button button-primary" type="button">Coba lagi</button>
+      <p id="connection-status" class="connection-status" role="status"></p>
+      <nav class="connection-links" aria-label="Informasi Dulpansr Drive">
+        <a href="/share">Tamu</a>
+        <a href="/docs">Panduan</a>
+        <a href="/changelog">Changelog</a>
+      </nav>
+    </section>
+
+    <section id="login-view" class="login-card hidden">
+      <div class="login-brand">
+        <span class="login-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 10V7a5 5 0 0 1 10 0v3"></path>
+            <rect x="4" y="10" width="16" height="11" rx="2.5"></rect>
+            <path d="M12 14v3"></path>
+          </svg>
+        </span>
+        <div>
+          <h1>Dulpansr Drive</h1>
+          <div class="login-brand-caption">Personal Cloud Storage</div>
+        </div>
+      </div>
+      <form id="login-form">
+        <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+        <label>PIN<input id="pin" type="password" inputmode="numeric" autocomplete="one-time-code" required></label>
+        <button class="button button-primary full" type="submit">
+          <svg class="button-icon login-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 17l5-5-5-5"></path>
+            <path d="M15 12H3"></path>
+            <path d="M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"></path>
+          </svg>
+          <span>Masuk</span>
+        </button>
+        <p id="login-error" class="notice error hidden" role="alert"></p>
+      </form>
+      <aside class="login-info">
+        <p>File Anda tersimpan langsung di perangkat Android. Pastikan server dan akses perangkat aktif.</p>
+        <div class="login-info-links" role="note">
+          <span>Informasi:</span>
+          <a href="/share">Tamu</a>
+          <a href="/docs">Panduan</a>
+          <a href="/changelog">Changelog</a>
+        </div>
+      </aside>
+    </section>
+
+    <section id="files-view" class="files-view hidden">
+      <div class="controls-bar">
+        <div class="controls-top">
+          <nav id="breadcrumbs" class="breadcrumbs" aria-label="Lokasi folder"></nav>
+          <div class="sort-toolbar">
+            <details id="sort-menu" class="sort-menu">
+              <summary id="sort-trigger" class="sort-trigger" title="Pilih urutan file">
+                <span id="sort-label">Nama</span>
+                <svg class="sort-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </summary>
+              <div id="sort-popup" class="sort-popup" role="menu" aria-label="Urutkan file">
+                <button class="sort-option" type="button" role="menuitemradio" data-sort-field="name">Nama</button>
+                <button class="sort-option" type="button" role="menuitemradio" data-sort-field="modified">Tanggal diubah</button>
+                <button class="sort-option" type="button" role="menuitemradio" data-sort-field="size">Ukuran</button>
+                <button class="sort-option" type="button" role="menuitemradio" data-sort-field="type">Jenis file</button>
+              </div>
+            </details>
+            <button id="sort-direction-toggle" class="sort-direction-toggle" type="button">
+              <svg id="sort-direction-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 19V5m-6 6 6-6 6 6"></path>
+              </svg>
+              <span id="sort-direction-label">Naik</span>
+            </button>
+          </div>
+        </div>
+        <div class="selection-toolbar">
+          <button id="select-all-btn" class="select-all-btn hidden" type="button" disabled>
+            <span id="select-all-label">Pilih Semua</span>
+          </button>
+          <button id="cancel-selection-btn" class="cancel-selection-btn hidden" type="button">
+            Batal pilih
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div id="file-list" class="file-grid" aria-live="polite"></div>
+      </div>
+      <p id="file-error" class="notice error hidden" role="alert"></p>
+    </section>
+
+  </main>
+
+  <div id="drop-overlay" class="drop-overlay hidden" aria-hidden="true">
+    <div class="drop-overlay-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 16V4m0 0L7 9m5-5 5 5"></path>
+        <path d="M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"></path>
+      </svg>
+      <strong>Lepaskan file untuk mengunggah</strong>
+      <span>File akan disimpan ke folder yang sedang dibuka.</span>
+    </div>
+  </div>
+
+  <div id="batch-bar" class="batch-bar hidden" role="region" aria-label="Aksi pilihan">
+    <span id="batch-count" class="batch-count">0 item dipilih</span>
+    <div class="batch-actions">
+      <details id="batch-download-menu" class="batch-download-menu">
+        <summary class="button button-secondary batch-download-trigger">
+          <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0 5-5m-5 5-5-5"></path>
+            <path d="M5 19h14"></path>
+          </svg>
+          <span>Unduh</span>
+          <svg class="batch-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </summary>
+        <div class="batch-download-popup">
+          <button id="batch-move" class="button button-secondary" type="button">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 7h12l-3-3m3 3-3 3M17 17H5l3 3m-3-3 3-3"></path>
+            </svg>
+            <span>Pindahkan</span>
+          </button>
+          <button id="batch-copy" class="button button-secondary" type="button">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+              <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+            </svg>
+            <span>Salin</span>
+          </button>
+          <button id="batch-download-files" class="button button-secondary" type="button">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0 5-5m-5 5-5-5"></path>
+              <path d="M5 19h14"></path>
+            </svg>
+            <span>Unduh File</span>
+          </button>
+          <button id="batch-download-zip" class="button button-primary" type="button">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16v16H4z"></path>
+              <path d="M9 4v3h6V4m-3 3v2m-1 2h2m-2 2h2m-2 2h2"></path>
+            </svg>
+            <span>Unduh ZIP</span>
+          </button>
+        </div>
+      </details>
+      <details id="batch-delete-menu" class="batch-download-menu batch-delete-menu">
+        <summary class="batch-delete-trigger" aria-label="Aksi lainnya" title="Aksi lainnya">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="5" cy="12" r="1.8"></circle>
+            <circle cx="12" cy="12" r="1.8"></circle>
+            <circle cx="19" cy="12" r="1.8"></circle>
+          </svg>
+        </summary>
+        <div class="batch-download-popup batch-delete-popup">
+          <button id="batch-delete" class="button button-danger" type="button">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m5 4v6m4-6v6"></path>
+            </svg>
+            <span>Hapus</span>
+          </button>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div id="upload-overlay" class="upload-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="upload-heading">
+    <div class="upload-modal">
+      <div class="upload-spinner-wrap">
+        <div class="upload-spinner"></div>
+        <span class="upload-spinner-icon">↑</span>
+      </div>
+      <h2 id="upload-heading" class="upload-heading">Sedang Mengunggah</h2>
+      <p id="upload-subtitle" class="upload-subtitle">Menyiapkan file…</p>
+      <div class="upload-file-name" id="upload-name">Menunggu perangkat…</div>
+      <div class="upload-track">
+        <div id="upload-bar-fill" class="upload-bar-fill"></div>
+      </div>
+      <div class="upload-stats">
+        <span id="upload-bytes">0 B</span>
+        <span id="upload-percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="activity-dialog" class="activity-dialog" aria-labelledby="activity-title">
+    <div class="dialog-top">
+      <div>
+        <h2 id="activity-title" class="confirm-title">Aktivitas Server</h2>
+        <p class="activity-description">Log terbaru dari server perangkat.</p>
+      </div>
+      <div class="dialog-actions">
+        <button id="refresh-activity" class="button button-secondary" type="button">Muat Ulang</button>
+        <button id="close-activity" class="button button-quiet" type="button">Tutup</button>
+      </div>
+    </div>
+    <pre id="activity-log" class="activity-log" aria-live="polite">Memuat aktivitas…</pre>
+  </dialog>
+
+  <dialog id="preview-dialog" class="preview-dialog" aria-labelledby="preview-title">
+    <header class="preview-header">
+      <div class="preview-heading">
+        <strong id="preview-title" class="preview-title"></strong>
+        <span id="preview-type" class="preview-type"></span>
+      </div>
+      <button id="close-preview" class="preview-close" type="button" aria-label="Tutup pratinjau">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18"></path>
+        </svg>
+        <span>Tutup</span>
+      </button>
+    </header>
+    <main class="preview-stage">
+      <div id="preview-rotate-controls" class="preview-rotate-controls hidden" aria-label="Putar gambar">
+        <button id="preview-rotate-left" class="preview-tool-button" type="button" title="Putar ke kiri" aria-label="Putar ke kiri">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 11a9 9 0 1 1 2.64 6.36"></path>
+            <path d="M3 4v7h7"></path>
+          </svg>
+        </button>
+        <button id="preview-rotate-right" class="preview-tool-button" type="button" title="Putar ke kanan" aria-label="Putar ke kanan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11a9 9 0 1 0-2.64 6.36"></path>
+            <path d="M21 4v7h-7"></path>
+          </svg>
+        </button>
+      </div>
+      <div id="preview-body" class="preview-body"></div>
+    </main>
+    <div id="preview-meta" class="preview-meta"></div>
+    <footer class="preview-footer">
+      <button id="preview-open-view" class="preview-view-button" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 4h6v6"></path>
+          <path d="M20 4 11 13"></path>
+          <path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"></path>
+        </svg>
+        <span>Lihat di tab baru</span>
+      </button>
+      <details id="preview-action-menu" class="preview-action-menu">
+        <summary class="preview-action-trigger">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0 5-5m-5 5-5-5"></path>
+            <path d="M5 19h14"></path>
+          </svg>
+          <span>Unduh</span>
+          <svg class="preview-action-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </summary>
+        <div class="preview-action-popup">
+          <button type="button" data-preview-action="move">Pindahkan</button>
+          <button type="button" data-preview-action="copy">Salin</button>
+          <button type="button" data-preview-action="download">Unduh file</button>
+          <button type="button" data-preview-action="zip">Unduh ZIP</button>
+        </div>
+      </details>
+    </footer>
+  </dialog>
+
+  <dialog id="share-dialog" class="share-dialog" aria-labelledby="share-dialog-title">
+    <div class="dialog-top">
+      <div>
+        <h2 id="share-dialog-title" class="confirm-title">Bagikan</h2>
+        <p id="share-dialog-description" class="activity-description"></p>
+      </div>
+      <button id="close-share" class="button button-quiet" type="button">Tutup</button>
+    </div>
+    <label class="share-link-field">
+      <span>Tautan publik</span>
+      <input id="share-link-input" type="url" readonly>
+    </label>
+    <p id="share-expiry-message" class="share-expiry-message"></p>
+    <p id="share-dialog-status" class="share-dialog-status" role="status"></p>
+    <div class="confirm-actions">
+      <button id="copy-share-link" class="button button-primary" type="button">Salin Tautan</button>
+    </div>
+  </dialog>
+
+  <dialog id="guest-dialog" class="share-dialog guest-dialog" aria-labelledby="guest-dialog-title">
+    <div class="dialog-top">
+      <div>
+        <h2 id="guest-dialog-title" class="confirm-title">Akses Tamu</h2>
+        <p class="activity-description">Tamu hanya dapat melihat dan mengunduh item yang kamu pilih. PIN baru terdiri dari 6 angka.</p>
+      </div>
+      <button id="close-guests" class="button button-quiet" type="button">Tutup</button>
+    </div>
+    <form id="guest-create-form" class="dialog-form">
+      <label class="share-link-field" for="guest-name">
+        <span>Nama tamu</span>
+        <input id="guest-name" type="text" maxlength="60" autocomplete="off" required>
+      </label>
+      <div class="confirm-actions">
+        <button id="create-guest" class="button button-primary" type="submit">Buat PIN tamu</button>
+      </div>
+    </form>
+    <section id="guest-pin-panel" class="guest-pin-panel hidden" aria-live="polite">
+      <strong>PIN tamu dibuat</strong>
+      <p>Salin dan kirim PIN 6 angka ini kepada tamu. PIN tidak akan ditampilkan kembali.</p>
+      <div class="guest-pin-row">
+        <input id="guest-pin-value" type="text" readonly aria-label="PIN tamu">
+        <button id="copy-guest-pin" class="button button-secondary" type="button">Salin</button>
+      </div>
+      <p id="guest-pin-status" class="share-dialog-status" role="status"></p>
+    </section>
+    <p id="guest-dialog-status" class="share-dialog-status" role="status"></p>
+    <div id="guest-list" class="guest-list" aria-live="polite"></div>
+  </dialog>
+
+  <dialog id="guest-access-dialog" class="share-dialog guest-dialog" aria-labelledby="guest-access-title">
+    <div class="dialog-top">
+      <div>
+        <h2 id="guest-access-title" class="confirm-title">Akses Tamu</h2>
+        <p id="guest-access-item" class="activity-description"></p>
+      </div>
+      <button id="close-guest-access" class="button button-quiet" type="button">Tutup</button>
+    </div>
+    <div id="guest-access-list" class="guest-access-list"></div>
+    <p id="guest-access-status" class="share-dialog-status" role="status"></p>
+    <div class="confirm-actions">
+      <button id="save-guest-access" class="button button-primary" type="button">Simpan Akses</button>
+    </div>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="small-dialog">
+    <div class="confirm-icon">⚠️</div>
+    <h2 id="confirm-title" class="confirm-title">Konfirmasi Hapus</h2>
+    <p id="confirm-message" class="confirm-message"></p>
+    <div class="confirm-actions">
+      <button id="confirm-cancel" class="button button-quiet" type="button">Batal</button>
+      <button id="confirm-ok" class="button button-danger-solid" type="button">Ya, Hapus</button>
+    </div>
+  </dialog>
+
+  <dialog id="input-dialog" class="small-dialog">
+    <h2 id="input-title" class="confirm-title">Masukkan Nama</h2>
+    <form id="input-form" class="dialog-form">
+      <input id="input-value" type="text" required>
+      <div class="confirm-actions">
+        <button id="input-cancel" class="button button-quiet" type="button">Batal</button>
+        <button id="input-ok" class="button button-primary" type="submit">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="move-dialog" class="move-dialog" aria-labelledby="move-title">
+    <div class="dialog-top">
+      <div>
+        <h2 id="move-title" class="confirm-title">Pindahkan item</h2>
+        <p id="move-count" class="activity-description"></p>
+      </div>
+      <button id="close-move" class="button button-quiet" type="button">Tutup</button>
+    </div>
+    <div class="move-location">
+      <button id="move-up" class="button button-secondary" type="button">Ke atas</button>
+      <span id="move-path" class="move-path"></span>
+    </div>
+    <p id="move-hint" class="move-hint"></p>
+    <p id="move-error" class="notice error hidden" role="alert"></p>
+    <div id="move-folder-list" class="move-folder-list" aria-live="polite"></div>
+    <div class="confirm-actions">
+      <button id="cancel-move" class="button button-quiet" type="button">Batal</button>
+      <button id="confirm-move" class="button button-primary" type="button">Pindahkan ke sini</button>
+    </div>
+  </dialog>
+
+  <dialog id="back-dialog" class="small-dialog back-dialog" aria-labelledby="back-title">
+    <h2 id="back-title" class="confirm-title">Keluar dari Drive?</h2>
+    <p class="confirm-message">Sesi web akan diakhiri. Server tetap berjalan sampai dihentikan dari aplikasi Android.</p>
+    <p id="back-error" class="notice error hidden" role="alert"></p>
+    <div class="confirm-actions">
+      <button id="back-stay" class="button button-quiet" type="button">Tetap di sini</button>
+      <button id="back-logout" class="button button-danger" type="button">Keluar</button>
+    </div>
+  </dialog>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
