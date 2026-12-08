@@ -106,5 +106,5 @@ file bersifat permanen, jadi pastikan item yang dipilih sebelum mengonfirmasi.
 
 Unduh versi terbaru melalui
 [GitHub Releases](https://github.com/dulpansrgih/drive-dulpansr/releases/latest).
-Source saat ini memakai versi `0.1.3`. APK debug `dulpansr.apk` hasil build
+Source saat ini memakai versi `0.1.2`. APK debug `dulpansr.apk` hasil build
 ditujukan untuk pengujian, bukan paket produksi atau Play Store.

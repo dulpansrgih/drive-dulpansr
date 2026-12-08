@@ -1414,7 +1414,7 @@ private fun ChangelogScreen(
         ChangelogRelease(
             version = version,
             title = "Penyempurnaan aplikasi",
-            date = "$CHANGELOG_UPDATED_AT · Dalam pengembangan",
+            date = CHANGELOG_UPDATED_AT,
             highlights = listOf(
                 "Kirim dan terima file melalui QR di jaringan Wi-Fi lokal.",
                 "Menambahkan ikon Web UI dan dukungan instalasi PWA.",
